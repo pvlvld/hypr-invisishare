@@ -149,8 +149,8 @@ namespace {
         if (!entry.fb)
             return nullptr;
 
-        if (!entry.fb->isAllocated() || entry.fb->m_size != mon->m_pixelSize || entry.fb->m_drmFormat != format) {
-            if (!entry.fb->alloc(mon->m_pixelSize.x, mon->m_pixelSize.y, format))
+        if (!entry.fb->isAllocated() || entry.fb->m_size != mon->m_transformedSize || entry.fb->m_drmFormat != format) {
+            if (!entry.fb->alloc(mon->m_transformedSize.x, mon->m_transformedSize.y, format))
                 return nullptr;
         }
 
@@ -261,7 +261,7 @@ namespace {
                 .box          = monBox,
                 .cmBackToSRGB = !isCMAware,
             },
-            {0, 0, monitor->m_pixelSize.x, monitor->m_pixelSize.y});
+            {0, 0, self->m_bufferSize.x, self->m_bufferSize.y});
 
         ctx.m_data.renderModif.enabled = oldRenderModifEnabled;
 

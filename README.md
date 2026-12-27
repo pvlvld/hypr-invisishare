@@ -40,7 +40,7 @@ Normally, Hyprland captures the already-composited monitor mirror texture and pa
 
 ```bash
 hyprpm update
-hyprpm add https://github.com/Pras2005/hypr-invisishare
+hyprpm add https://github.com/pvlvld/hypr-invisishare
 hyprpm enable invisishare
 ```
 
@@ -49,7 +49,7 @@ hyprpm enable invisishare
 Requires `g++` (C++23) and Hyprland development headers matching your running Hyprland version (`hyprpm update` / `pkg-config hyprland pixman-1 libdrm`).
 
 ```bash
-git clone https://github.com/Pras2005/hypr-invisishare.git ~/.config/hypr/plugins/hypr-invisishare
+git clone https://github.com/pvlvld/hypr-invisishare.git ~/.config/hypr/plugins/hypr-invisishare
 cd ~/.config/hypr/plugins/hypr-invisishare
 make
 ```
